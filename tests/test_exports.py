@@ -93,7 +93,7 @@ def test_excel_export_branch_and_group_format(tmp_path):
         ws = wb.active
         
         row2_vals = [cell.value for cell in ws[2]]
-        assert row2_vals[4] == "B.E 2025 SCHEME - ELECTRONICS AND COMM"
+        assert row2_vals[4] == "Electronics"
         assert row2_vals[5] == "Group A"
         
     finally:

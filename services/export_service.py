@@ -147,10 +147,10 @@ class ExportService:
 
             for idx, s in enumerate(students, 1):
                 branch_val = ""
-                if s.program:
-                    branch_val = s.program.name
-                elif s.department:
+                if s.department:
                     branch_val = s.department.name
+                elif s.program:
+                    branch_val = s.program.name
                 
                 venue_val = "Unassigned"
                 if s.group_venue:
@@ -216,10 +216,10 @@ class ExportService:
 
             for idx, s in enumerate(students, 1):
                 branch_val = ""
-                if s.program:
-                    branch_val = s.program.name
-                elif s.department:
+                if s.department:
                     branch_val = s.department.name
+                elif s.program:
+                    branch_val = s.program.name
 
                 venue_val = "Unassigned"
                 if s.branch_venue:
@@ -285,10 +285,10 @@ class ExportService:
 
             for idx, s in enumerate(students, 1):
                 branch_val = ""
-                if s.program:
-                    branch_val = s.program.name
-                elif s.department:
+                if s.department:
                     branch_val = s.department.name
+                elif s.program:
+                    branch_val = s.program.name
 
                 venue_val = "Unassigned"
                 if s.group_venue:
@@ -353,10 +353,10 @@ class ExportService:
 
                 for idx, s in enumerate(students, 1):
                     branch_val = ""
-                    if s.program:
-                        branch_val = s.program.name
-                    elif s.department:
+                    if s.department:
                         branch_val = s.department.name
+                    elif s.program:
+                        branch_val = s.program.name
 
                     venue_val = "Unassigned"
                     if s.group_venue:

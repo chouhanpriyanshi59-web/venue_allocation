@@ -26,26 +26,26 @@ def normalize_program_text(text: str) -> str:
 
 def identify_department(program_text: str) -> Tuple[str, str]:
     """
-    Identifies the department code and name from the program text.
+    Identifies the department code and name from the program text or USN.
     Returns (code, name) if found, else raises ValueError.
     """
     norm = normalize_program_text(program_text)
     
     # Priority order rules to prevent overlapping patterns
     rules = [
-        ("AIML", "Artificial Intelligence & Machine Learning", r"ARTIFICIAL INTELLIGENCE|\bAIANDML\b|AI\&ML|\bAIML\b|\bAI\b"),
-        ("CY", "Cyber Security", r"CYBER SECURITY|\bCYBER\b|\bCY\b"),
-        ("DS", "Data Science", r"DATA SCIENCE|\bDS\b"),
-        ("ETE", "Electronics & Telecommunication Engineering", r"TELECOMMUNICATION|TELECOMM|TELE ENG|\bTELE\b|\bETE\b|\bET\b"),
-        ("ECE", "Electronics & Communication Engineering", r"ELECTRONICS AND COMMUNICATION|ELECTRONICS AND COMM|ELECTRONICS \& COMM|\bECE\b|\bEC\b"),
-        ("EEE", "Electrical & Electronics Engineering", r"ELECTRICAL AND ELECTRONICS|ELECTRICAL \& ELECTRONICS|\bEEE\b|\bEE\b"),
-        ("CHEM", "Chemical Engineering", r"CHEMICAL|\bCHEM\b|\bCE\b"),
-        ("CIVIL", "Civil Engineering", r"CIVIL|\bCV\b"),
-        ("BT", "Biotechnology", r"BIOTECHNOLOGY|BIOTECH|\bBT\b"),
-        ("IEM", "Industrial Engineering & Management", r"INDUSTRIAL ENGINEERING|INDUSTRIAL ENGG|INDUSTRIAL ENG|\bINDUSTRIAL\b|\bIEM\b|\bIM\b"),
-        ("MECH", "Mechanical Engineering", r"MECHANICAL|\bMECH\b|\bME\b"),
-        ("AS", "Aerospace Engineering", r"AEROSPACE|\bAS\b"),
-        ("CSE", "Computer Science Engineering", r"COMPUTER SCIENCE|COMPUTER SCIENCE ENGINEERING|\bCSE\b|\bCS\b"),
+        ("AIML", "Artificial Intelligence & Machine Learning", r"ARTIFICIAL INTELLIGENCE|\bAIANDML\b|AI\&ML|\bAIML\b|BAI|\bAI\b"),
+        ("CY", "Cyber Security", r"CYBER SECURITY|\bCYBER\b|BCY|\bCY\b"),
+        ("DS", "Data Science", r"DATA SCIENCE|BCD|\bCD\b|\bDS\b"),
+        ("ETE", "Electronics & Telecommunication Engineering", r"TELECOMMUNICATION|TELECOMM|TELE ENG|\bTELE\b|BET|\bETE\b|\bET\b"),
+        ("ECE", "Electronics & Communication Engineering", r"ELECTRONICS AND COMMUNICATION|ELECTRONICS AND COMM|ELECTRONICS \& COMM|BEC|\bECE\b|\bEC\b"),
+        ("EEE", "Electrical & Electronics Engineering", r"ELECTRICAL AND ELECTRONICS|ELECTRICAL \& ELECTRONICS|BEE|\bEEE\b|\bEE\b"),
+        ("CHEM", "Chemical Engineering", r"CHEMICAL|\bCHEM\b|BCH|\bCH\b|\bCE\b"),
+        ("CIVIL", "Civil Engineering", r"CIVIL|BCV|\bCV\b"),
+        ("BT", "Biotechnology", r"BIOTECHNOLOGY|BIOTECH|BBT|\bBT\b"),
+        ("IEM", "Industrial Engineering & Management", r"INDUSTRIAL ENGINEERING|INDUSTRIAL ENGG|INDUSTRIAL ENG|\bINDUSTRIAL\b|BIM|\bIEM\b|\bIM\b"),
+        ("MECH", "Mechanical Engineering", r"MECHANICAL|\bMECH\b|BME|\bME\b"),
+        ("AS", "Aerospace Engineering", r"AEROSPACE|BAS|\bAS\b"),
+        ("CSE", "Computer Science Engineering", r"COMPUTER SCIENCE|COMPUTER SCIENCE ENGINEERING|BCS|\bCSE\b|\bCS\b"),
     ]
     
     for code, name, pattern in rules:
